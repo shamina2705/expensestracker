@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>expenses</title>
+    <style>
+    
+        h1{
+            color:blueviolet;
+            text-align: center;
+            font-size:50px;
+        }
+        form{
+            margin-top:100px ;
+            margin-left: 50px;
+            font-size: 20px;
+        }
+        table{
+            margin-top: -300px;
+            margin-top:50px;
+            margin-right:400px;
+            margin-left:auto;
+            font-size:20px;
+            margin:center; 
+        }
+        h3{
+            font-size: 30px;
+            margin-left:800px;
+            margin-top:-370px;
+        }
+        body{
+            background-color:beige;
+        }
+        
+
+
+            
+        
+        
+    </style>
+</head>
+<body>
+    <h1>TOTAL AMOUNT</h1>
+    <h1>$120.00</h1>
+    
+    <div>
+        <form>
+            <h2>Add Expenses</h2>
+            <label>Enter the description:</label><br><br>
+            <input type="text" name='name'><br><br>
+            <label>Enter the amount:</label><br><br>
+            <input type="number"name="amount"><br><br>
+            <label for="dob">Enter the date:</label><br><br>
+            <input type="date" id="dob" name="dob"><br><br>
+            <button type="submit">Submit</button>
+        </form>
+        <table border="">
+            
+            <h3>Transcations details</h3>
+            {% for e in expenses %}
+            <tr>
+                <td>{{e.id}}</td>
+                <td>{{e.description}}</td>
+                <td>{{e.amount}}</td>
+                <td>{{e.date}}</td>
+                <td button type="del">del</td>
+            </tr>
+            <!-- <tr>
+                <td>{{id}}</td>
+                <td>{{description}}</td>
+                <td>{{amount}}</td>
+                <td>{{date}}</td>
+                <td button type="del">del</td>
+            </tr>
+            <tr>
+                <td>{{id}}</td>
+                <td>{{description}}</td>
+                <td>{{amount}}</td>
+                <td>{{date}}</td>
+                <td button type="del">del</td>
+            </tr> -->
+            {% endfor %}
+            
+            
+
+        </table>
+    </div>
+</body>
+</html>
